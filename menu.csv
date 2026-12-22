@@ -1,0 +1,23 @@
+Course,Required,Dish,Price,Allergens
+Base,yes,Egg noodles,75,Wheat; Eggs
+Base,yes,Rice noodles,75,
+Base,yes,Whole-wheat noodles,70,Wheat
+Base,yes,Udon noodles,80,Wheat
+Base,yes,Fried jasmine rice,70,
+Base,yes,Fried whole-wheat rice,80,Wheat
+Meat,yes,Tofu,35,Soybeans
+Meat,yes,Beef,45,
+Meat,yes,Chicken,35,
+Meat,yes,Duck,45,
+Meat,yes,Shrimps,50,Crustacean shellfish
+Meat,yes,Salmon,50,Fish
+Vegetables,no,Mushrooms,15,
+Vegetables,no,Bell pepper,17,
+Vegetables,no,Broccoli,13,
+Vegetables,no,Green beans,10,
+Vegetables,no,Corn,18,
+Sauce,no,Teriyaki,10,Soybeans; Wheat
+Sauce,no,Pad Thai,10,Fish
+Sauce,no,Sweet chilli & soy sauce,10,Soybeans; Wheat
+Sauce,no,Peanut sauce,10,Peanuts
+Sauce,no,Thai,10,
