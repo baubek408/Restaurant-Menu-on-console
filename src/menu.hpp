@@ -1,5 +1,7 @@
 #pragma once
 
+#include <filesystem>
+#include <optional>
 #include <set>
 #include <string>
 #include <vector>
@@ -15,6 +17,7 @@ struct AllergenInfo {
 
 const std::vector<AllergenInfo>& allergenList();
 std::string allergenName(Allergen allergen);
+std::optional<Allergen> findAllergen(const std::string& name);  // ignores case
 
 struct Dish {
     std::string name;
@@ -24,14 +27,18 @@ struct Dish {
     bool isSafeFor(const std::set<Allergen>& allergies) const;
 };
 
-// One step of the order: base, meat, vegetables or sauce.
+// One step of building a dish: base, meat, vegetables, sauce...
 struct Course {
     std::string title;
-    std::string question;
-    bool optional;  // the customer may skip it
+    bool required;  // false: the customer may skip it
     std::vector<Dish> dishes;
 
+    std::string question() const;
     std::vector<Dish> safeDishes(const std::set<Allergen>& allergies) const;
 };
 
-std::vector<Course> restaurantMenu();
+// Read the menu from CSV text with the columns Course, Required, Dish, Price, Allergens.
+// Courses are asked in the order they first appear. Throws FileError naming
+// `source` and the line for anything the owner has to fix.
+std::vector<Course> parseMenu(const std::string& text, const std::string& source);
+std::vector<Course> loadMenu(const std::filesystem::path& file);

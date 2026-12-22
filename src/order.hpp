@@ -13,18 +13,52 @@ struct Choice {
     std::optional<Dish> dish;  // empty when the customer skipped the course
 };
 
-struct Order {
+// One dish the customer built: its allergies and a choice for every course.
+struct Bowl {
     std::set<Allergen> allergies;
     std::vector<Choice> choices;
+
+    int price() const;
+    std::vector<std::string> items() const;  // names of the chosen dishes
+};
+
+struct Order {
+    int number = 0;
+    std::string time;
+    std::vector<Bowl> bowls;
 
     int total() const;
 };
 
-// Quote a value for CSV if it contains a comma, quote or line break.
-std::string csvField(const std::string& value);
-std::string csvHeader(const std::vector<Course>& menu);
-std::string csvRow(const Order& order, const std::string& time);
+std::string join(const std::vector<std::string>& parts, const std::string& separator);
+std::string allergyNames(const std::set<Allergen>& allergies);  // "Wheat; Peanuts"
 
-// Append the order to a CSV file, writing the header first if the file is new.
-bool saveOrder(const std::filesystem::path& file, const Order& order,
-               const std::vector<Course>& menu, const std::string& time);
+// "Rice noodles ................ 75 Kč"
+std::string priceLine(const std::string& name, int price, std::size_t width = 30);
+
+std::string receipt(const Order& order);
+
+// One saved line of orders.csv: one dish of one order.
+struct OrderRecord {
+    int order;
+    std::string time;  // "YYYY-MM-DD HH:MM:SS"
+    std::vector<std::string> allergies;
+    std::vector<std::string> items;
+    int price;
+};
+
+// The orders file: Order, Time, Dish, Allergies, Items, Price (Kč), one row per dish.
+// It does not depend on the menu, so changing menu.csv never breaks old orders.
+class OrdersFile {
+public:
+    explicit OrdersFile(std::filesystem::path file);  // reads it; throws FileError
+
+    const std::vector<OrderRecord>& records() const { return records_; }
+    int nextOrderNumber() const;
+    bool append(const Order& order);  // false if the file cannot be written
+
+private:
+    std::filesystem::path file_;
+    char delimiter_ = ',';
+    std::vector<OrderRecord> records_;
+};

@@ -3,7 +3,7 @@ CXX      = c++
 CXXFLAGS = -std=c++17 -Wall -Wextra -Werror -pedantic
 TESTFLAGS = -g -fsanitize=address,undefined
 
-SRC      = src/menu.cpp src/order.cpp src/restaurant.cpp
+SRC      = src/csv.cpp src/menu.cpp src/order.cpp src/pin.cpp src/console.cpp src/report.cpp src/restaurant.cpp
 HEADERS  = $(wildcard src/*.hpp)
 OBJ      = $(SRC:src/%.cpp=build/%.o)
 TEST_OBJ = $(SRC:src/%.cpp=build/test/%.o) build/test/tests.o

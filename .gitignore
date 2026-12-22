@@ -2,8 +2,10 @@
 /build/
 /restaurant
 
-# Orders written when the program runs
+# Written when the program runs: orders and the staff PIN hash
 orders.csv
+staff_pin.txt
+staff_pin.txt.tmp
 
 # Editors and OS files
 .vscode/
