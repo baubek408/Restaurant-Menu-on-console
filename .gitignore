@@ -1,0 +1,11 @@
+# Build output
+/build/
+/restaurant
+
+# Orders written when the program runs
+orders.csv
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
